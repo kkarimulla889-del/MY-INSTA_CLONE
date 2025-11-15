@@ -1,0 +1,197 @@
+/* Basic Reset & Font Imports */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #fafafa;
+    color: #262626;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+a {
+    text-decoration: none;
+    color: #00376b; /* Instagram blue for links */
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.container {
+    max-width: 935px; /* Instagram's typical content width */
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header Styles */
+.main-header {
+    background-color: #fff;
+    border-bottom: 1px solid #dbdbdb;
+    padding: 10px 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.main-header .logo img {
+    height: 29px; /* Instagram logo height */
+    object-fit: contain;
+}
+
+.search-bar {
+    background-color: #efefef;
+    border: 1px solid #dbdbdb;
+    border-radius: 8px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 215px;
+}
+
+.search-bar i {
+    color: #8e8e8e;
+}
+
+.search-bar input {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 14px;
+    width: 100%;
+}
+
+.nav-icons {
+    display: flex;
+    gap: 22px;
+}
+
+.nav-icons a {
+    color: #262626;
+    font-size: 22px;
+    display: flex; /* For aligning icon in center */
+    align-items: center;
+}
+
+.nav-icons .profile-pic-nav img {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid #262626; /* Small border for contrast */
+}
+
+/* Main Content Layout */
+.main-content {
+    display: flex;
+    justify-content: center;
+    padding-top: 80px; /* Space for fixed header */
+    padding-bottom: 40px;
+    gap: 28px;
+}
+
+.feed-column {
+    flex-basis: 470px; /* Standard post width */
+    flex-grow: 0;
+    flex-shrink: 0;
+}
+
+.sidebar-column {
+    flex-basis: 320px;
+    flex-grow: 0;
+    flex-shrink: 0;
+    position: sticky;
+    top: 150px; /* Position below header */
+    height: fit-content; /* Ensure it doesn't take full height if content is short */
+    margin-top: 10px; /* Align with stories height */
+    image-resolution: 1px;
+}
+
+/* Stories Section */
+.stories-section {
+    background-color: #fff;
+    border: 1px solid #dbdbdb;
+    border-radius: 8px;
+    padding: 16px 0;
+    margin-bottom: 24px;
+    display: flex;
+    overflow-x: scroll; /* Enable horizontal scrolling */
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+    white-space: nowrap; /* Prevent wrapping */
+}
+
+.stories-section::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+.story {
+    display: inline-block; /* Allow items to be side-by-side without wrapping */
+    text-align: center;
+    margin: 0 8px;
+    cursor: pointer;
+    flex-shrink: 0; /* Prevent shrinking */
+    width: 70px; /* Fixed width for story items */
+}
+
+.story-avatar-wrapper {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%); /* Instagram story border gradient */
+    padding: 2px; /* For the gradient border */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 5px;
+    transition: transform 0.2s ease;
+}
+
+.story-avatar-wrapper.seen {
+    background: #dbdbdb; /* Grey border for seen stories */
+}
+
+.story-avatar-wrapper img {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff; /* Inner white border */
+}
+
+.story span {
+    font-size: 12px;
+    display: block;
+    color: #262626;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%;
+}
+
+.story:hover .story-avatar-wrapper {
+    transform: scale(1.05);
+}
+
+/* Post Styles */
+.post {
+    background-color: #fff;
+    border: 1px solid #dbdbdb;
+    border-radius: 2px;
+    margin-bottom: 20px;
+}
